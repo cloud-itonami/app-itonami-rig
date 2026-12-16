@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace submitRigGeneration {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    completedTimestamp: {
+      displayName: 'CompletedTimestamp';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,40 +47,46 @@ export namespace submitRigGeneration {
       nullable: false;
       type: 'string';
     };
+    generationSeed: {
+      displayName: 'GenerationSeed';
+      multiplicity: false;
+      nullable: false;
+      type: 'integer';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isTerminal: {
-      displayName: 'IsTerminal';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    presetPoolId: {
-      displayName: 'PresetPoolId';
+    jobStatus: {
+      displayName: 'JobStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    retryCount: {
-      displayName: 'RetryCount';
+    jointRangeThreshold: {
+      displayName: 'JointRangeThreshold';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'integer';
-    };
-    status: {
-      displayName: 'Status';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    submissionTimestamp: {
-      displayName: 'SubmissionTimestamp';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
+      type: 'string';
+    };
+    submittedTimestamp: {
+      displayName: 'SubmittedTimestamp';
+      multiplicity: false;
+      nullable: true;
       type: 'timestamp';
     };
     updatedAt: {
@@ -86,9 +104,13 @@ export namespace submitRigGeneration {
   };
 
   /**
-   * Creates a new RigGenerationJob and submits it to the Murakumo fleet for async bone-skeleton synthesis.
+   * Submits a new rig generation job to the Murakumo flee queue with a deterministic seed and joint range threshold.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly completedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -97,17 +119,19 @@ export namespace submitRigGeneration {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly generationSeed: ActionParam.PrimitiveType<'integer'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isTerminal?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly jobStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly presetPoolId: ActionParam.PrimitiveType<'string'>;
+    readonly jointRangeThreshold: ActionParam.PrimitiveType<'double'>;
 
-    readonly retryCount?: ActionParam.PrimitiveType<'integer'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly status: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly submissionTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+    readonly submittedTimestamp?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace submitRigGeneration {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a new RigGenerationJob and submits it to the Murakumo fleet for async bone-skeleton synthesis.
+     * Submits a new rig generation job to the Murakumo flee queue with a deterministic seed and joint range threshold.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: submitRigGeneration.Params,
@@ -132,30 +156,33 @@ export namespace submitRigGeneration {
 }
 
 /**
- * Creates a new RigGenerationJob and submits it to the Murakumo fleet for async bone-skeleton synthesis.
+ * Submits a new rig generation job to the Murakumo flee queue with a deterministic seed and joint range threshold.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [completedTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"integer">} generationSeed
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isTerminal]
- * @param {ActionParam.PrimitiveType<"string">} presetPoolId
- * @param {ActionParam.PrimitiveType<"integer">} [retryCount]
- * @param {ActionParam.PrimitiveType<"string">} status
- * @param {ActionParam.PrimitiveType<"timestamp">} submissionTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} jobStatus
+ * @param {ActionParam.PrimitiveType<"double">} jointRangeThreshold
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [submittedTimestamp]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface submitRigGeneration extends ActionDefinition<submitRigGeneration.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'submitRigGeneration';
-    description: 'Creates a new RigGenerationJob and submits it to the Murakumo fleet for async bone-skeleton synthesis.';
-    displayName: 'Submit Rig Generation';
+    description: 'Submits a new rig generation job to the Murakumo flee queue with a deterministic seed and joint range threshold.';
+    displayName: 'Submit Rig Generation Job';
     modifiedEntities: {
       RigGenerationJob: {
         created: true;

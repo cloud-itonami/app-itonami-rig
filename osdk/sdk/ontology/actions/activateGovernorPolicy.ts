@@ -11,11 +11,17 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateGovernorPolicy {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    budgetCeiling: {
-      displayName: 'BudgetCeiling';
+    activationTimestamp: {
+      displayName: 'ActivationTimestamp';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'timestamp';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,23 +53,29 @@ export namespace activateGovernorPolicy {
       nullable: false;
       type: 'string';
     };
-    isActive: {
-      displayName: 'IsActive';
+    isEnforced: {
+      displayName: 'IsEnforced';
       multiplicity: false;
       nullable: false;
       type: 'boolean';
     };
-    lastModifiedAt: {
-      displayName: 'LastModifiedAt';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'timestamp';
+      type: 'string';
     };
-    maxConcurrentJobs: {
-      displayName: 'MaxConcurrentJobs';
+    policyName: {
+      displayName: 'PolicyName';
       multiplicity: false;
       nullable: false;
-      type: 'integer';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,10 +92,12 @@ export namespace activateGovernorPolicy {
   };
 
   /**
-   * Sets a GovernorPolicy to active state, enforcing its constraints on concurrent jobs and budget.
+   * Activates a governor policy, setting execution mode and egress posture for subsequent rig generation jobs.
    */
   export interface Params {
-    readonly budgetCeiling: ActionParam.PrimitiveType<'double'>;
+    readonly activationTimestamp: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -95,11 +109,13 @@ export namespace activateGovernorPolicy {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+    readonly isEnforced: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastModifiedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly maxConcurrentJobs: ActionParam.PrimitiveType<'integer'>;
+    readonly policyName: ActionParam.PrimitiveType<'string'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace activateGovernorPolicy {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Sets a GovernorPolicy to active state, enforcing its constraints on concurrent jobs and budget.
+     * Activates a governor policy, setting execution mode and egress posture for subsequent rig generation jobs.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateGovernorPolicy.Params,
@@ -124,28 +140,30 @@ export namespace activateGovernorPolicy {
 }
 
 /**
- * Sets a GovernorPolicy to active state, enforcing its constraints on concurrent jobs and budget.
+ * Activates a governor policy, setting execution mode and egress posture for subsequent rig generation jobs.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"double">} budgetCeiling
+ * @param {ActionParam.PrimitiveType<"timestamp">} activationTimestamp
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isActive
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModifiedAt]
- * @param {ActionParam.PrimitiveType<"integer">} maxConcurrentJobs
+ * @param {ActionParam.PrimitiveType<"boolean">} isEnforced
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} policyName
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface activateGovernorPolicy extends ActionDefinition<activateGovernorPolicy.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateGovernorPolicy';
-    description: 'Sets a GovernorPolicy to active state, enforcing its constraints on concurrent jobs and budget.';
+    description: 'Activates a governor policy, setting execution mode and egress posture for subsequent rig generation jobs.';
     displayName: 'Activate Governor Policy';
     modifiedEntities: {
       GovernorPolicy: {

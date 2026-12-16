@@ -3,6 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BoneSkeletonArtifact } from './BoneSkeletonArtifact.js';
 import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { PersonaProfile } from './PersonaProfile.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,25 +19,41 @@ import type {
 
 export namespace RigGenerationJob {
   export type PropertyKeys =
+    | 'canonicalTargetId'
+    | 'completedTimestamp'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'generationSeed'
     | 'governanceStatus'
-    | 'isTerminal'
-    | 'presetPoolId'
-    | 'retryCount'
-    | 'status'
-    | 'submissionTimestamp'
+    | 'jobStatus'
+    | 'jointRangeThreshold'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'submittedTimestamp'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicies: GovernorPolicy.ObjectSet;
-    readonly producedSkeletons: BoneSkeletonArtifact.ObjectSet;
+    readonly governorPolicies: GovernorPolicy.ObjectSet;
+    readonly personaProfiles: PersonaProfile.ObjectSet;
+    readonly skeletonArtifacts: BoneSkeletonArtifact.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CompletedTimestamp'
+     */
+    readonly completedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -64,39 +81,45 @@ export namespace RigGenerationJob {
     /**
      *   property status: active
      *
+     *   display name: 'GenerationSeed'
+     */
+    readonly generationSeed: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsTerminal'
+     *   display name: 'JobStatus'
      */
-    readonly isTerminal: $PropType['boolean'] | undefined;
+    readonly jobStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PresetPoolId'
+     *   display name: 'JointRangeThreshold'
      */
-    readonly presetPoolId: $PropType['string'] | undefined;
+    readonly jointRangeThreshold: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RetryCount'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly retryCount: $PropType['integer'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Status'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly status: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SubmissionTimestamp'
+     *   display name: 'SubmittedTimestamp'
      */
-    readonly submissionTimestamp: $PropType['timestamp'] | undefined;
+    readonly submittedTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +162,7 @@ export interface RigGenerationJob extends $ObjectTypeDefinition {
     strictProps: RigGenerationJob.StrictProps;
     requiredProps: 'entityId';
     apiName: 'RigGenerationJob';
-    description: 'A single rig-generation task submitted to the Murakumo fleet for async bone-skeleton synthesis.';
+    description: 'An async Murakumo-backed job that produces a bone skeleton artifact through the durable outer loop (lease/tick/budget pattern).';
     displayName: 'Rig Generation Job';
     icon: {
       type: 'blueprint';
@@ -148,19 +171,32 @@ export interface RigGenerationJob extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
-      producedSkeletons: $ObjectMetadata.Link<BoneSkeletonArtifact, true>;
+      governorPolicies: $ObjectMetadata.Link<GovernorPolicy, true>;
+      personaProfiles: $ObjectMetadata.Link<PersonaProfile, true>;
+      skeletonArtifacts: $ObjectMetadata.Link<BoneSkeletonArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CompletedTimestamp'
+       */
+      completedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -188,39 +224,45 @@ export interface RigGenerationJob extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GenerationSeed'
+       */
+      generationSeed: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsTerminal'
+       *   display name: 'JobStatus'
        */
-      isTerminal: $PropertyDef<'boolean', 'nullable', 'single'>;
+      jobStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PresetPoolId'
+       *   display name: 'JointRangeThreshold'
        */
-      presetPoolId: $PropertyDef<'string', 'nullable', 'single'>;
+      jointRangeThreshold: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RetryCount'
+       *   display name: 'OntologyVerificationState'
        */
-      retryCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Status'
+       *   display name: 'RepositoryAnchorId'
        */
-      status: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SubmissionTimestamp'
+       *   display name: 'SubmittedTimestamp'
        */
-      submissionTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      submittedTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *

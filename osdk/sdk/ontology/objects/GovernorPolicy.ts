@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { RigGenerationJob } from './RigGenerationJob.js';
-import type { PersonaProfile } from './PersonaProfile.js';
+import type { LedgerEntry } from './LedgerEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,30 +18,38 @@ import type {
 
 export namespace GovernorPolicy {
   export type PropertyKeys =
-    | 'budgetCeiling'
+    | 'activationTimestamp'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastModifiedAt'
-    | 'maxConcurrentJobs'
+    | 'isEnforced'
+    | 'ontologyVerificationState'
+    | 'policyName'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly governedJobs: $SingleLinkAccessor<RigGenerationJob>;
-    readonly inhabitingPersonas: PersonaProfile.ObjectSet;
+    readonly ledgerEntries: LedgerEntry.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'BudgetCeiling'
+     *   display name: 'ActivationTimestamp'
      */
-    readonly budgetCeiling: $PropType['double'] | undefined;
+    readonly activationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +83,27 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'IsEnforced'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly isEnforced: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastModifiedAt'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModifiedAt: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MaxConcurrentJobs'
+     *   display name: 'PolicyName'
      */
-    readonly maxConcurrentJobs: $PropType['integer'] | undefined;
+    readonly policyName: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +146,7 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     strictProps: GovernorPolicy.StrictProps;
     requiredProps: 'entityId';
     apiName: 'GovernorPolicy';
-    description: 'A configuration policy enforced by the AssetGovernor to constrain rig generation parameters and budget allocation.';
+    description: 'An AssetGovernor policy governing execution mode, egress posture, and admission gates for rig generation jobs.';
     displayName: 'Governor Policy';
     icon: {
       type: 'blueprint';
@@ -141,14 +155,14 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       governedJobs: $ObjectMetadata.Link<RigGenerationJob, false>;
-      inhabitingPersonas: $ObjectMetadata.Link<PersonaProfile, true>;
+      ledgerEntries: $ObjectMetadata.Link<LedgerEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +171,15 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'BudgetCeiling'
+       *   display name: 'ActivationTimestamp'
        */
-      budgetCeiling: $PropertyDef<'double', 'nullable', 'single'>;
+      activationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +213,27 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'IsEnforced'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isEnforced: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastModifiedAt'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MaxConcurrentJobs'
+       *   display name: 'PolicyName'
        */
-      maxConcurrentJobs: $PropertyDef<'integer', 'nullable', 'single'>;
+      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

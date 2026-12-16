@@ -18,30 +18,58 @@ import type {
 
 export namespace BoneSkeletonArtifact {
   export type PropertyKeys =
+    | 'artifactDigest'
+    | 'boneCount'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'creationTimestamp'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'generationTimestamp'
     | 'governanceStatus'
-    | 'jointCount'
-    | 'rangeOfMotionScore'
-    | 'sourceJobId'
+    | 'maxJointRange'
+    | 'naturalnessScore'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly evaluatedInRounds: TournamentRound.ObjectSet;
-    readonly producingJob: $SingleLinkAccessor<RigGenerationJob>;
+    readonly evaluatingRound: $SingleLinkAccessor<TournamentRound>;
+    readonly generatingJob: $SingleLinkAccessor<RigGenerationJob>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'ArtifactDigest'
+     */
+    readonly artifactDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'BoneCount'
+     */
+    readonly boneCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CreationTimestamp'
+     */
+    readonly creationTimestamp: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -63,33 +91,33 @@ export namespace BoneSkeletonArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'GenerationTimestamp'
-     */
-    readonly generationTimestamp: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JointCount'
+     *   display name: 'MaxJointRange'
      */
-    readonly jointCount: $PropType['integer'] | undefined;
+    readonly maxJointRange: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RangeOfMotionScore'
+     *   display name: 'NaturalnessScore'
      */
-    readonly rangeOfMotionScore: $PropType['double'] | undefined;
+    readonly naturalnessScore: $PropType['double'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SourceJobId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly sourceJobId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +160,7 @@ export interface BoneSkeletonArtifact extends $ObjectTypeDefinition {
     strictProps: BoneSkeletonArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BoneSkeletonArtifact';
-    description: 'A generated bone-skeleton rig artifact produced by the Murakumo fleet, representing the structural joint hierarchy.';
+    description: 'The output artifact of a rig generation job — a bone skeleton with joint ranges suitable for downstream motion and avatar compositing.';
     displayName: 'Bone Skeleton Artifact';
     icon: {
       type: 'blueprint';
@@ -141,14 +169,14 @@ export interface BoneSkeletonArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      evaluatedInRounds: $ObjectMetadata.Link<TournamentRound, true>;
-      producingJob: $ObjectMetadata.Link<RigGenerationJob, false>;
+      evaluatingRound: $ObjectMetadata.Link<TournamentRound, false>;
+      generatingJob: $ObjectMetadata.Link<RigGenerationJob, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -157,9 +185,33 @@ export interface BoneSkeletonArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'ArtifactDigest'
+       */
+      artifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'BoneCount'
+       */
+      boneCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CreationTimestamp'
+       */
+      creationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,33 +233,33 @@ export interface BoneSkeletonArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GenerationTimestamp'
-       */
-      generationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JointCount'
+       *   display name: 'MaxJointRange'
        */
-      jointCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      maxJointRange: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RangeOfMotionScore'
+       *   display name: 'NaturalnessScore'
        */
-      rangeOfMotionScore: $PropertyDef<'double', 'nullable', 'single'>;
+      naturalnessScore: $PropertyDef<'double', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SourceJobId'
+       *   display name: 'OntologyVerificationState'
        */
-      sourceJobId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
