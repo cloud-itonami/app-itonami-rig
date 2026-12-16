@@ -2,115 +2,135 @@
 ; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
 ; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
 
-(ontology cloud.itonami.gftdrigactor.ontology
+(ontology cloud.itonami.rigactorontology.ontology
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-rig")
-  (:iri-base "https://itonami.cloud/ns/gftd-rig-actor#")
+  (:iri-base "https://itonami.cloud/ns/rig-actor-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
-  (class :gftd-rig-actor/RigGenerationJob
+  (class :rig-actor-ontology/PersonaProfile
     (:extends [:kotoba/Resource])
-    (:implements [:gftd-rig-actor/DomainGovernedArtifact])
-    (:primary-key :gftd-rig-actor/entityId)
-    (:required [:gftd-rig-actor/entityId :gftd-rig-actor/presetPoolId :gftd-rig-actor/submissionTimestamp :gftd-rig-actor/status :gftd-rig-actor/retryCount :gftd-rig-actor/isTerminal])
-    (:invariant "A RigGenerationJob must be submitted via the cloud-murakumo.gen wire protocol and cannot bypass the governor policy check.")
-    (:meaning "Defines the sealed-intelligence boundary between the Murakumo fleet and the AssetGovernor."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rig-actor-ontology/entityId)
+    (:required [:rig-actor-ontology/entityId :rig-actor-ontology/personaName :rig-actor-ontology/personaRole :rig-actor-ontology/personaMotto :rig-actor-ontology/registrationTimestamp :rig-actor-ontology/isActive])
+    (:invariant "A GovernorPolicy must be activated before any RigGenerationJob can transition to VALIDATE_AND_EXECUTE mode.")
+    (:meaning "Independent governor enforcing sealed-intelligence containment"))
 
-  (class :gftd-rig-actor/BoneSkeletonArtifact
+  (class :rig-actor-ontology/RigGenerationJob
     (:extends [:kotoba/Resource])
-    (:implements [:gftd-rig-actor/DomainGovernedArtifact])
-    (:primary-key :gftd-rig-actor/entityId)
-    (:required [:gftd-rig-actor/entityId :gftd-rig-actor/jointCount :gftd-rig-actor/rangeOfMotionScore :gftd-rig-actor/generationTimestamp :gftd-rig-actor/sourceJobId])
-    (:invariant "Each TournamentRound must evaluate all candidates before promotion; no partial-round promotion is permitted.")
-    (:meaning "Encodes the co-scientist tournament rules for candidate rig evaluation."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rig-actor-ontology/entityId)
+    (:required [:rig-actor-ontology/entityId :rig-actor-ontology/jobStatus :rig-actor-ontology/generationSeed :rig-actor-ontology/jointRangeThreshold :rig-actor-ontology/submittedTimestamp :rig-actor-ontology/completedTimestamp])
+    (:invariant "LedgerEntry.isImmutable must be true once written; no mutation is permitted after creation.")
+    (:meaning "Append-only audit trail for all governance events"))
 
-  (class :gftd-rig-actor/TournamentRound
+  (class :rig-actor-ontology/BoneSkeletonArtifact
     (:extends [:kotoba/Resource])
-    (:implements [:gftd-rig-actor/DomainGovernedArtifact])
-    (:primary-key :gftd-rig-actor/entityId)
-    (:required [:gftd-rig-actor/entityId :gftd-rig-actor/roundNumber :gftd-rig-actor/candidateCount :gftd-rig-actor/startedAt :gftd-rig-actor/isComplete])
-    (:invariant "LedgerEntry entries must have strictly monotonically increasing entrySequence; no mutation or deletion is allowed.")
-    (:meaning "Enforces the append-only immutability of the governance ledger."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rig-actor-ontology/entityId)
+    (:required [:rig-actor-ontology/entityId :rig-actor-ontology/artifactDigest :rig-actor-ontology/boneCount :rig-actor-ontology/maxJointRange :rig-actor-ontology/naturalnessScore :rig-actor-ontology/creationTimestamp])
+    (:invariant "A TournamentRound cannot be judged (isJudged=true) unless it has at least one evaluated BoneSkeletonArtifact.")
+    (:meaning "Co-scientist tournament gate for artifact selection"))
 
-  (class :gftd-rig-actor/LedgerEntry
+  (class :rig-actor-ontology/GovernorPolicy
     (:extends [:kotoba/Resource])
-    (:implements [:gftd-rig-actor/DomainGovernedArtifact])
-    (:primary-key :gftd-rig-actor/entityId)
-    (:required [:gftd-rig-actor/entityId :gftd-rig-actor/entrySequence :gftd-rig-actor/eventType :gftd-rig-actor/recordedAt :gftd-rig-actor/payloadHash])
-    (:invariant "Active RigGenerationJobs must never exceed GovernorPolicy.maxConcurrentJobs; budget consumption must remain below budgetCeiling.")
-    (:meaning "Constrains compute budget and concurrency within the durable outer loop."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rig-actor-ontology/entityId)
+    (:required [:rig-actor-ontology/entityId :rig-actor-ontology/policyName :rig-actor-ontology/activationTimestamp :rig-actor-ontology/isEnforced])
+    (:invariant "A RigGenerationJob must reference exactly one active PersonaProfile at submission time.")
+    (:meaning "Persona identity binding for generation jobs"))
 
-  (class :gftd-rig-actor/GovernorPolicy
+  (class :rig-actor-ontology/TournamentRound
     (:extends [:kotoba/Resource])
-    (:implements [:gftd-rig-actor/DomainGovernedArtifact])
-    (:primary-key :gftd-rig-actor/entityId)
-    (:required [:gftd-rig-actor/entityId :gftd-rig-actor/maxConcurrentJobs :gftd-rig-actor/budgetCeiling :gftd-rig-actor/isActive :gftd-rig-actor/lastModifiedAt])
-    (:invariant "Every BoneSkeletonArtifact must be producible under at least one active PersonaProfile's philosophical constraints.")
-    (:meaning "Binds persona philosophy to generation parameters and aesthetic filtering."))
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rig-actor-ontology/entityId)
+    (:required [:rig-actor-ontology/entityId :rig-actor-ontology/roundNumber :rig-actor-ontology/candidateCount :rig-actor-ontology/judgmentTimestamp :rig-actor-ontology/isJudged :rig-actor-ontology/winningArtifactDigest])
+    (:invariant "A BoneSkeletonArtifact must have a non-null artifactDigest and naturalnessScore > 0.0 before entering a TournamentRound.")
+    (:meaning "Generated skeleton artifact subject to governance evaluation"))
 
-  (class :gftd-rig-actor/PersonaProfile
+  (class :rig-actor-ontology/LedgerEntry
     (:extends [:kotoba/Resource])
-    (:implements [:gftd-rig-actor/DomainGovernedArtifact])
-    (:primary-key :gftd-rig-actor/entityId)
-    (:required [:gftd-rig-actor/entityId :gftd-rig-actor/personaName :gftd-rig-actor/roleDescription :gftd-rig-actor/philosophyText])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :rig-actor-ontology/entityId)
+    (:required [:rig-actor-ontology/entityId :rig-actor-ontology/eventType :rig-actor-ontology/eventDigest :rig-actor-ontology/occurredTimestamp :rig-actor-ontology/isImmutable])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A persona definition (e.g., Seki the rigger) that governs the behavioral constraints and aesthetic philosophy of the rig actor."))
+    (:meaning "An append-only ledger entry recording a governance event, consistent with the sealed-intelligence ⊣ independent governor ⊣ append-only ledger containment pattern."))
 
-  (relation :gftd-rig-actor/producedSkeleton
-    (:from :gftd-rig-actor/RigGenerationJob)
-    (:to :gftd-rig-actor/BoneSkeletonArtifact)
-    (:foreign-key :gftd-rig-actor/entityId))
+  (relation :rig-actor-ontology/generatesSkeleton
+    (:from :rig-actor-ontology/RigGenerationJob)
+    (:to :rig-actor-ontology/BoneSkeletonArtifact)
+    (:foreign-key :rig-actor-ontology/entityId))
 
-  (relation :gftd-rig-actor/evaluatedInRound
-    (:from :gftd-rig-actor/BoneSkeletonArtifact)
-    (:to :gftd-rig-actor/TournamentRound)
-    (:foreign-key :gftd-rig-actor/entityId))
+  (relation :rig-actor-ontology/governedByPolicy
+    (:from :rig-actor-ontology/RigGenerationJob)
+    (:to :rig-actor-ontology/GovernorPolicy)
+    (:foreign-key :rig-actor-ontology/entityId))
 
-  (relation :gftd-rig-actor/recordedInLedger
-    (:from :gftd-rig-actor/TournamentRound)
-    (:to :gftd-rig-actor/LedgerEntry)
-    (:foreign-key :gftd-rig-actor/entityId))
+  (relation :rig-actor-ontology/evaluatesArtifact
+    (:from :rig-actor-ontology/TournamentRound)
+    (:to :rig-actor-ontology/BoneSkeletonArtifact)
+    (:foreign-key :rig-actor-ontology/entityId))
 
-  (relation :gftd-rig-actor/governedByPolicy
-    (:from :gftd-rig-actor/RigGenerationJob)
-    (:to :gftd-rig-actor/GovernorPolicy)
-    (:foreign-key :gftd-rig-actor/entityId))
+  (relation :rig-actor-ontology/recordsEvent
+    (:from :rig-actor-ontology/GovernorPolicy)
+    (:to :rig-actor-ontology/LedgerEntry)
+    (:foreign-key :rig-actor-ontology/entityId))
 
-  (relation :gftd-rig-actor/inhabitsPersona
-    (:from :gftd-rig-actor/GovernorPolicy)
-    (:to :gftd-rig-actor/PersonaProfile)
-    (:foreign-key :gftd-rig-actor/entityId))
+  (relation :rig-actor-ontology/assignedToPersona
+    (:from :rig-actor-ontology/RigGenerationJob)
+    (:to :rig-actor-ontology/PersonaProfile)
+    (:foreign-key :rig-actor-ontology/entityId))
 
-  (action :gftd-rig-actor/submit-rig-generation
-    (:target :gftd-rig-actor/RigGenerationJob)
+  (cross-relation :rig-actor-ontology/rigActorOntologyToRepositoryAnchor
+    (:from :rig-actor-ontology/PersonaProfile)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :rig-actor-ontology/repositoryAnchorId))
+
+  (cross-relation :rig-actor-ontology/rigActorOntologyToCanonicalParent
+    (:from :rig-actor-ontology/PersonaProfile)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :rig-actor-ontology/canonicalTargetId))
+
+  (action :rig-actor-ontology/register-persona-profile
+    (:target :rig-actor-ontology/PersonaProfile)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Creates a new RigGenerationJob and submits it to the Murakumo fleet for async bone-skeleton synthesis."))
+    (:meaning "Registers a new persona identity (e.g., Seki the rigger) into the ontology with role, motto, and activation state."))
 
-  (action :gftd-rig-actor/judge-tournament-round
-    (:target :gftd-rig-actor/TournamentRound)
+  (action :rig-actor-ontology/submit-rig-generation
+    (:target :rig-actor-ontology/RigGenerationJob)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Triggers the Judge persona to evaluate all candidate BoneSkeletonArtifacts in the current tournament round."))
+    (:meaning "Submits a new rig generation job to the Murakumo flee queue with a deterministic seed and joint range threshold."))
 
-  (action :gftd-rig-actor/append-ledger-entry
-    (:target :gftd-rig-actor/LedgerEntry)
+  (action :rig-actor-ontology/activate-governor-policy
+    (:target :rig-actor-ontology/GovernorPolicy)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Appends a new immutable entry to the governance ledger recording a state transition or decision."))
+    (:meaning "Activates a governor policy, setting execution mode and egress posture for subsequent rig generation jobs."))
 
-  (action :gftd-rig-actor/activate-governor-policy
-    (:target :gftd-rig-actor/GovernorPolicy)
+  (action :rig-actor-ontology/judge-tournament-round
+    (:target :rig-actor-ontology/TournamentRound)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Sets a GovernorPolicy to active state, enforcing its constraints on concurrent jobs and budget."))
+    (:meaning "Judges a tournament round, selecting the winning bone skeleton artifact based on naturalness score and governor constraints."))
 
-  (action :gftd-rig-actor/register-persona-profile
-    (:target :gftd-rig-actor/PersonaProfile)
+  (action :rig-actor-ontology/append-ledger-entry
+    (:target :rig-actor-ontology/LedgerEntry)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Registers a new persona definition with its role, philosophy, and behavioral constraints."))
+    (:meaning "Appends an immutable event record to the append-only ledger, capturing governance decisions and generation outcomes."))
 
 )

@@ -1,7 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { GovernorPolicy } from './GovernorPolicy.js';
+import type { RigGenerationJob } from './RigGenerationJob.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,22 +19,35 @@ import type {
 
 export namespace PersonaProfile {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isActive'
+    | 'ontologyVerificationState'
+    | 'personaMotto'
     | 'personaName'
-    | 'philosophyText'
-    | 'roleDescription'
+    | 'personaRole'
+    | 'registrationTimestamp'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly governingPolicies: $SingleLinkAccessor<GovernorPolicy>;
+    readonly assignedJobs: $SingleLinkAccessor<RigGenerationJob>;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -66,21 +81,45 @@ export namespace PersonaProfile {
     /**
      *   property status: active
      *
+     *   display name: 'IsActive'
+     */
+    readonly isActive: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PersonaMotto'
+     */
+    readonly personaMotto: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'PersonaName'
      */
     readonly personaName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhilosophyText'
+     *   display name: 'PersonaRole'
      */
-    readonly philosophyText: $PropType['string'] | undefined;
+    readonly personaRole: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RoleDescription'
+     *   display name: 'RegistrationTimestamp'
      */
-    readonly roleDescription: $PropType['string'] | undefined;
+    readonly registrationTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -123,7 +162,7 @@ export interface PersonaProfile extends $ObjectTypeDefinition {
     strictProps: PersonaProfile.StrictProps;
     requiredProps: 'entityId';
     apiName: 'PersonaProfile';
-    description: 'A persona definition (e.g., Seki the rigger) that governs the behavioral constraints and aesthetic philosophy of the rig actor.';
+    description: 'Registered persona identity for the rig-actor loop, modeled after the Seki (骨師) rigger persona defined in resources/persona.edn.';
     displayName: 'Persona Profile';
     icon: {
       type: 'blueprint';
@@ -132,18 +171,26 @@ export interface PersonaProfile extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      governingPolicies: $ObjectMetadata.Link<GovernorPolicy, false>;
+      assignedJobs: $ObjectMetadata.Link<RigGenerationJob, false>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -177,21 +224,45 @@ export interface PersonaProfile extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsActive'
+       */
+      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PersonaMotto'
+       */
+      personaMotto: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'PersonaName'
        */
       personaName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhilosophyText'
+       *   display name: 'PersonaRole'
        */
-      philosophyText: $PropertyDef<'string', 'nullable', 'single'>;
+      personaRole: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RoleDescription'
+       *   display name: 'RegistrationTimestamp'
        */
-      roleDescription: $PropertyDef<'string', 'nullable', 'single'>;
+      registrationTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

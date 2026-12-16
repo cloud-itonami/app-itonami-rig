@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BoneSkeletonArtifact } from './BoneSkeletonArtifact.js';
-import type { LedgerEntry } from './LedgerEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,20 +18,23 @@ import type {
 export namespace TournamentRound {
   export type PropertyKeys =
     | 'candidateCount'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isComplete'
+    | 'isJudged'
+    | 'judgmentTimestamp'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'roundNumber'
-    | 'startedAt'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'winningArtifactDigest';
 
   export interface Links {
-    readonly ledgerEntries: LedgerEntry.ObjectSet;
-    readonly roundCandidates: $SingleLinkAccessor<BoneSkeletonArtifact>;
+    readonly evaluatedArtifacts: BoneSkeletonArtifact.ObjectSet;
   }
 
   export interface Props {
@@ -42,6 +44,12 @@ export namespace TournamentRound {
      *   display name: 'CandidateCount'
      */
     readonly candidateCount: $PropType['integer'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,21 +83,33 @@ export namespace TournamentRound {
     /**
      *   property status: active
      *
-     *   display name: 'IsComplete'
+     *   display name: 'IsJudged'
      */
-    readonly isComplete: $PropType['boolean'] | undefined;
+    readonly isJudged: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'JudgmentTimestamp'
+     */
+    readonly judgmentTimestamp: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RoundNumber'
      */
     readonly roundNumber: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'StartedAt'
-     */
-    readonly startedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -102,6 +122,12 @@ export namespace TournamentRound {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'WinningArtifactDigest'
+     */
+    readonly winningArtifactDigest: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
@@ -132,7 +158,7 @@ export interface TournamentRound extends $ObjectTypeDefinition {
     strictProps: TournamentRound.StrictProps;
     requiredProps: 'entityId';
     apiName: 'TournamentRound';
-    description: 'A single round in the co-scientist tournament where candidate rigs are judged by the Judge persona.';
+    description: 'A co-scientist tournament round where multiple rig generation candidates are judged against governor policy constraints.';
     displayName: 'Tournament Round';
     icon: {
       type: 'blueprint';
@@ -141,14 +167,13 @@ export interface TournamentRound extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      ledgerEntries: $ObjectMetadata.Link<LedgerEntry, true>;
-      roundCandidates: $ObjectMetadata.Link<BoneSkeletonArtifact, false>;
+      evaluatedArtifacts: $ObjectMetadata.Link<BoneSkeletonArtifact, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -160,6 +185,12 @@ export interface TournamentRound extends $ObjectTypeDefinition {
        *   display name: 'CandidateCount'
        */
       candidateCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,21 +224,33 @@ export interface TournamentRound extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsComplete'
+       *   display name: 'IsJudged'
        */
-      isComplete: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isJudged: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'JudgmentTimestamp'
+       */
+      judgmentTimestamp: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RoundNumber'
        */
       roundNumber: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'StartedAt'
-       */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,6 +263,12 @@ export interface TournamentRound extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'WinningArtifactDigest'
+       */
+      winningArtifactDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.TournamentRound';
     status: 'ACTIVE';

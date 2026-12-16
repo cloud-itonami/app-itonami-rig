@@ -2,7 +2,7 @@
   "actionTypes": {
     "activate-governor-policy": {
       "apiName": "activate-governor-policy",
-      "description": "Sets a GovernorPolicy to active state, enforcing its constraints on concurrent jobs and budget.",
+      "description": "Activates a governor policy, setting execution mode and egress posture for subsequent rig generation jobs.",
       "displayName": "Activate Governor Policy",
       "operations": [
         {
@@ -11,13 +11,568 @@
         }
       ],
       "parameters": {
-        "budgetCeiling": {
+        "activationTimestamp": {
           "dataType": {
-            "type": "double"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "BudgetCeiling",
+          "displayName": "ActivationTimestamp",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isEnforced": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsEnforced",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "policyName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PolicyName",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.activate-governor-policy",
+      "status": "ACTIVE"
+    },
+    "append-ledger-entry": {
+      "apiName": "append-ledger-entry",
+      "description": "Appends an immutable event record to the append-only ledger, capturing governance decisions and generation outcomes.",
+      "displayName": "Append Ledger Entry",
+      "operations": [
+        {
+          "objectTypeApiName": "LedgerEntry",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "eventType": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EventType",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isImmutable": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsImmutable",
+          "required": false,
+          "typeClasses": []
+        },
+        "occurredTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "OccurredTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.append-ledger-entry",
+      "status": "ACTIVE"
+    },
+    "judge-tournament-round": {
+      "apiName": "judge-tournament-round",
+      "description": "Judges a tournament round, selecting the winning bone skeleton artifact based on naturalness score and governor constraints.",
+      "displayName": "Judge Tournament Round",
+      "operations": [
+        {
+          "objectTypeApiName": "TournamentRound",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "candidateCount": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "CandidateCount",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "createdAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "egressPermitted": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
+          "required": true,
+          "typeClasses": []
+        },
+        "executionMode": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ExecutionMode",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "VALIDATE_ONLY",
+                    "value": "VALIDATE_ONLY"
+                  },
+                  {
+                    "displayName": "VALIDATE_AND_EXECUTE",
+                    "value": "VALIDATE_AND_EXECUTE"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "governanceStatus": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GovernanceStatus",
+          "required": true,
+          "typeClasses": [],
+          "validation": {
+            "defaultValidation": {
+              "allowedValues": {
+                "options": [
+                  {
+                    "displayName": "admitted",
+                    "value": "admitted"
+                  },
+                  {
+                    "displayName": "passed",
+                    "value": "passed"
+                  },
+                  {
+                    "displayName": "recorded",
+                    "value": "recorded"
+                  },
+                  {
+                    "displayName": "blocked",
+                    "value": "blocked"
+                  }
+                ],
+                "otherValuesAllowed": false,
+                "type": "oneOf"
+              }
+            }
+          }
+        },
+        "isJudged": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsJudged",
+          "required": false,
+          "typeClasses": []
+        },
+        "judgmentTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "JudgmentTimestamp",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "roundNumber": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "RoundNumber",
+          "required": true,
+          "typeClasses": []
+        },
+        "updatedAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "UpdatedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "validationDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ValidationDigest",
+          "required": true,
+          "typeClasses": []
+        },
+        "winningArtifactDigest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "WinningArtifactDigest",
+          "required": false,
+          "typeClasses": []
+        }
+      },
+      "rid": "ri.action.judge-tournament-round",
+      "status": "ACTIVE"
+    },
+    "register-persona-profile": {
+      "apiName": "register-persona-profile",
+      "description": "Registers a new persona identity (e.g., Seki the rigger) into the ontology with role, motto, and activation state.",
+      "displayName": "Register Persona Profile",
+      "operations": [
+        {
+          "objectTypeApiName": "PersonaProfile",
+          "type": "createObject"
+        }
+      ],
+      "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -115,464 +670,26 @@
           },
           "description": "",
           "displayName": "IsActive",
-          "required": true,
-          "typeClasses": []
-        },
-        "lastModifiedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "LastModifiedAt",
           "required": false,
           "typeClasses": []
         },
-        "maxConcurrentJobs": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "integer"
+            "type": "string"
           },
           "description": "",
-          "displayName": "MaxConcurrentJobs",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "validationDigest": {
+        "personaMotto": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ValidationDigest",
+          "displayName": "PersonaMotto",
           "required": true,
           "typeClasses": []
-        }
-      },
-      "rid": "ri.action.activate-governor-policy",
-      "status": "ACTIVE"
-    },
-    "append-ledger-entry": {
-      "apiName": "append-ledger-entry",
-      "description": "Appends a new immutable entry to the governance ledger recording a state transition or decision.",
-      "displayName": "Append Ledger Entry",
-      "operations": [
-        {
-          "objectTypeApiName": "LedgerEntry",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "entrySequence": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "EntrySequence",
-          "required": true,
-          "typeClasses": []
-        },
-        "eventType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EventType",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "payloadHash": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PayloadHash",
-          "required": false,
-          "typeClasses": []
-        },
-        "recordedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "RecordedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.append-ledger-entry",
-      "status": "ACTIVE"
-    },
-    "judge-tournament-round": {
-      "apiName": "judge-tournament-round",
-      "description": "Triggers the Judge persona to evaluate all candidate BoneSkeletonArtifacts in the current tournament round.",
-      "displayName": "Judge Tournament Round",
-      "operations": [
-        {
-          "objectTypeApiName": "TournamentRound",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "candidateCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "CandidateCount",
-          "required": true,
-          "typeClasses": []
-        },
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "isComplete": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsComplete",
-          "required": false,
-          "typeClasses": []
-        },
-        "roundNumber": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "RoundNumber",
-          "required": true,
-          "typeClasses": []
-        },
-        "startedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "StartedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "updatedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "validationDigest": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ValidationDigest",
-          "required": true,
-          "typeClasses": []
-        }
-      },
-      "rid": "ri.action.judge-tournament-round",
-      "status": "ACTIVE"
-    },
-    "register-persona-profile": {
-      "apiName": "register-persona-profile",
-      "description": "Registers a new persona definition with its role, philosophy, and behavioral constraints.",
-      "displayName": "Register Persona Profile",
-      "operations": [
-        {
-          "objectTypeApiName": "PersonaProfile",
-          "type": "createObject"
-        }
-      ],
-      "parameters": {
-        "createdAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "CreatedAt",
-          "required": true,
-          "typeClasses": []
-        },
-        "egressPermitted": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "entityId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "EntityId",
-          "required": true,
-          "typeClasses": []
-        },
-        "executionMode": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ExecutionMode",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "VALIDATE_ONLY",
-                    "value": "VALIDATE_ONLY"
-                  },
-                  {
-                    "displayName": "VALIDATE_AND_EXECUTE",
-                    "value": "VALIDATE_AND_EXECUTE"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
-        },
-        "governanceStatus": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "GovernanceStatus",
-          "required": true,
-          "typeClasses": [],
-          "validation": {
-            "defaultValidation": {
-              "allowedValues": {
-                "options": [
-                  {
-                    "displayName": "admitted",
-                    "value": "admitted"
-                  },
-                  {
-                    "displayName": "passed",
-                    "value": "passed"
-                  },
-                  {
-                    "displayName": "recorded",
-                    "value": "recorded"
-                  },
-                  {
-                    "displayName": "blocked",
-                    "value": "blocked"
-                  }
-                ],
-                "otherValuesAllowed": false,
-                "type": "oneOf"
-              }
-            }
-          }
         },
         "personaName": {
           "dataType": {
@@ -583,22 +700,31 @@
           "required": true,
           "typeClasses": []
         },
-        "philosophyText": {
+        "personaRole": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PhilosophyText",
+          "displayName": "PersonaRole",
           "required": true,
           "typeClasses": []
         },
-        "roleDescription": {
+        "registrationTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "RegistrationTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RoleDescription",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -625,8 +751,8 @@
     },
     "submit-rig-generation": {
       "apiName": "submit-rig-generation",
-      "description": "Creates a new RigGenerationJob and submits it to the Murakumo fleet for async bone-skeleton synthesis.",
-      "displayName": "Submit Rig Generation",
+      "description": "Submits a new rig generation job to the Murakumo flee queue with a deterministic seed and joint range threshold.",
+      "displayName": "Submit Rig Generation Job",
       "operations": [
         {
           "objectTypeApiName": "RigGenerationJob",
@@ -634,6 +760,24 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "completedTimestamp": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CompletedTimestamp",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -688,6 +832,15 @@
             }
           }
         },
+        "generationSeed": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "GenerationSeed",
+          "required": true,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -723,49 +876,49 @@
             }
           }
         },
-        "isTerminal": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "IsTerminal",
-          "required": false,
-          "typeClasses": []
-        },
-        "presetPoolId": {
+        "jobStatus": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "PresetPoolId",
+          "displayName": "JobStatus",
           "required": true,
           "typeClasses": []
         },
-        "retryCount": {
+        "jointRangeThreshold": {
           "dataType": {
-            "type": "integer"
+            "type": "double"
           },
           "description": "",
-          "displayName": "RetryCount",
-          "required": false,
+          "displayName": "JointRangeThreshold",
+          "required": true,
           "typeClasses": []
         },
-        "status": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Status",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "submissionTimestamp": {
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "submittedTimestamp": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "SubmissionTimestamp",
-          "required": true,
+          "displayName": "SubmittedTimestamp",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -793,117 +946,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-rig under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BoneSkeletonArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -912,19 +1057,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "producingJob",
+          "apiName": "generatingJob",
           "cardinality": "ONE",
-          "displayName": "producingJob",
+          "displayName": "generatingJob",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.RigGenerationJob.produced-skeleton.BoneSkeletonArtifact",
+          "linkTypeRid": "ri.RigGenerationJob.generates-skeleton.BoneSkeletonArtifact",
           "objectTypeApiName": "RigGenerationJob",
           "status": "ACTIVE"
         },
         {
-          "apiName": "evaluatedInRounds",
-          "cardinality": "MANY",
-          "displayName": "evaluatedInRounds",
-          "linkTypeRid": "ri.BoneSkeletonArtifact.evaluated-in-round.TournamentRound",
+          "apiName": "evaluatingRound",
+          "cardinality": "ONE",
+          "displayName": "evaluatingRound",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.TournamentRound.evaluates-artifact.BoneSkeletonArtifact",
           "objectTypeApiName": "TournamentRound",
           "status": "ACTIVE"
         }
@@ -933,7 +1079,7 @@
         "aliases": [],
         "apiName": "BoneSkeletonArtifact",
         "datasources": [],
-        "description": "A generated bone-skeleton rig artifact produced by the Murakumo fleet, representing the structural joint hierarchy.",
+        "description": "The output artifact of a rig generation job — a bone skeleton with joint ranges suitable for downstream motion and avatar compositing.",
         "displayName": "Bone Skeleton Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -943,12 +1089,60 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "artifactDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactDigest",
+            "rid": "ri.BoneSkeletonArtifact.artifactDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "boneCount": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "BoneCount",
+            "rid": "ri.BoneSkeletonArtifact.boneCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BoneSkeletonArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
             },
             "displayName": "CreatedAt",
             "rid": "ri.BoneSkeletonArtifact.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "creationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CreationTimestamp",
+            "rid": "ri.BoneSkeletonArtifact.creationTimestamp",
             "status": {
               "type": "active"
             },
@@ -991,18 +1185,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "generationTimestamp": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "GenerationTimestamp",
-            "rid": "ri.BoneSkeletonArtifact.generationTimestamp",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1015,36 +1197,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "jointCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "JointCount",
-            "rid": "ri.BoneSkeletonArtifact.jointCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "rangeOfMotionScore": {
+          "maxJointRange": {
             "dataType": {
               "type": "double"
             },
-            "displayName": "RangeOfMotionScore",
-            "rid": "ri.BoneSkeletonArtifact.rangeOfMotionScore",
+            "displayName": "MaxJointRange",
+            "rid": "ri.BoneSkeletonArtifact.maxJointRange",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sourceJobId": {
+          "naturalnessScore": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "NaturalnessScore",
+            "rid": "ri.BoneSkeletonArtifact.naturalnessScore",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SourceJobId",
-            "rid": "ri.BoneSkeletonArtifact.sourceJobId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BoneSkeletonArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BoneSkeletonArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1085,7 +1279,7 @@
     "GovernorPolicy": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1103,11 +1297,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "inhabitingPersonas",
+          "apiName": "ledgerEntries",
           "cardinality": "MANY",
-          "displayName": "inhabitingPersonas",
-          "linkTypeRid": "ri.GovernorPolicy.inhabits-persona.PersonaProfile",
-          "objectTypeApiName": "PersonaProfile",
+          "displayName": "ledgerEntries",
+          "linkTypeRid": "ri.GovernorPolicy.records-event.LedgerEntry",
+          "objectTypeApiName": "LedgerEntry",
           "status": "ACTIVE"
         }
       ],
@@ -1115,7 +1309,7 @@
         "aliases": [],
         "apiName": "GovernorPolicy",
         "datasources": [],
-        "description": "A configuration policy enforced by the AssetGovernor to constrain rig generation parameters and budget allocation.",
+        "description": "An AssetGovernor policy governing execution mode, egress posture, and admission gates for rig generation jobs.",
         "displayName": "Governor Policy",
         "icon": {
           "color": "#2D72D2",
@@ -1125,12 +1319,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "budgetCeiling": {
+          "activationTimestamp": {
             "dataType": {
-              "type": "double"
+              "type": "timestamp"
             },
-            "displayName": "BudgetCeiling",
-            "rid": "ri.GovernorPolicy.budgetCeiling",
+            "displayName": "ActivationTimestamp",
+            "rid": "ri.GovernorPolicy.activationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.GovernorPolicy.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1197,36 +1403,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isActive": {
+          "isEnforced": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsActive",
-            "rid": "ri.GovernorPolicy.isActive",
+            "displayName": "IsEnforced",
+            "rid": "ri.GovernorPolicy.isEnforced",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModifiedAt": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "LastModifiedAt",
-            "rid": "ri.GovernorPolicy.lastModifiedAt",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.GovernorPolicy.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "maxConcurrentJobs": {
+          "policyName": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "MaxConcurrentJobs",
-            "rid": "ri.GovernorPolicy.maxConcurrentJobs",
+            "displayName": "PolicyName",
+            "rid": "ri.GovernorPolicy.policyName",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.GovernorPolicy.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1267,7 +1485,7 @@
     "LedgerEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1276,12 +1494,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "sourceRound",
+          "apiName": "recordedByPolicy",
           "cardinality": "ONE",
-          "displayName": "sourceRound",
+          "displayName": "recordedByPolicy",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.TournamentRound.recorded-in-ledger.LedgerEntry",
-          "objectTypeApiName": "TournamentRound",
+          "linkTypeRid": "ri.GovernorPolicy.records-event.LedgerEntry",
+          "objectTypeApiName": "GovernorPolicy",
           "status": "ACTIVE"
         }
       ],
@@ -1289,7 +1507,7 @@
         "aliases": [],
         "apiName": "LedgerEntry",
         "datasources": [],
-        "description": "An append-only immutable record in the governance ledger tracking state transitions and decisions.",
+        "description": "An append-only ledger entry recording a governance event, consistent with the sealed-intelligence ⊣ independent governor ⊣ append-only ledger containment pattern.",
         "displayName": "Ledger Entry",
         "icon": {
           "color": "#2D72D2",
@@ -1299,6 +1517,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.LedgerEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1335,12 +1565,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "entrySequence": {
+          "eventDigest": {
             "dataType": {
-              "type": "integer"
+              "type": "string"
             },
-            "displayName": "EntrySequence",
-            "rid": "ri.LedgerEntry.entrySequence",
+            "displayName": "EventDigest",
+            "rid": "ri.LedgerEntry.eventDigest",
             "status": {
               "type": "active"
             },
@@ -1383,24 +1613,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "payloadHash": {
+          "isImmutable": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "PayloadHash",
-            "rid": "ri.LedgerEntry.payloadHash",
+            "displayName": "IsImmutable",
+            "rid": "ri.LedgerEntry.isImmutable",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "occurredTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.LedgerEntry.recordedAt",
+            "displayName": "OccurredTimestamp",
+            "rid": "ri.LedgerEntry.occurredTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.LedgerEntry.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.LedgerEntry.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1441,7 +1695,7 @@
     "PersonaProfile": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1450,12 +1704,30 @@
       },
       "linkTypes": [
         {
-          "apiName": "governingPolicies",
+          "apiName": "assignedJobs",
           "cardinality": "ONE",
-          "displayName": "governingPolicies",
+          "displayName": "assignedJobs",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.GovernorPolicy.inhabits-persona.PersonaProfile",
-          "objectTypeApiName": "GovernorPolicy",
+          "linkTypeRid": "ri.RigGenerationJob.assigned-to-persona.PersonaProfile",
+          "objectTypeApiName": "RigGenerationJob",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.rig-actor-ontology-to-repository-anchor.PersonaProfile",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.rig-actor-ontology-to-canonical-parent.PersonaProfile",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1463,7 +1735,7 @@
         "aliases": [],
         "apiName": "PersonaProfile",
         "datasources": [],
-        "description": "A persona definition (e.g., Seki the rigger) that governs the behavioral constraints and aesthetic philosophy of the rig actor.",
+        "description": "Registered persona identity for the rig-actor loop, modeled after the Seki (骨師) rigger persona defined in resources/persona.edn.",
         "displayName": "Persona Profile",
         "icon": {
           "color": "#2D72D2",
@@ -1473,6 +1745,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PersonaProfile.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1533,6 +1817,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.PersonaProfile.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PersonaProfile.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "personaMotto": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PersonaMotto",
+            "rid": "ri.PersonaProfile.personaMotto",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "personaName": {
             "dataType": {
               "type": "string"
@@ -1545,24 +1865,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "philosophyText": {
+          "personaRole": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PhilosophyText",
-            "rid": "ri.PersonaProfile.philosophyText",
+            "displayName": "PersonaRole",
+            "rid": "ri.PersonaProfile.personaRole",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "roleDescription": {
+          "registrationTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegistrationTimestamp",
+            "rid": "ri.PersonaProfile.registrationTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RoleDescription",
-            "rid": "ri.PersonaProfile.roleDescription",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PersonaProfile.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1603,7 +1935,7 @@
     "RigGenerationJob": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1612,19 +1944,27 @@
       },
       "linkTypes": [
         {
-          "apiName": "producedSkeletons",
+          "apiName": "skeletonArtifacts",
           "cardinality": "MANY",
-          "displayName": "producedSkeletons",
-          "linkTypeRid": "ri.RigGenerationJob.produced-skeleton.BoneSkeletonArtifact",
+          "displayName": "skeletonArtifacts",
+          "linkTypeRid": "ri.RigGenerationJob.generates-skeleton.BoneSkeletonArtifact",
           "objectTypeApiName": "BoneSkeletonArtifact",
           "status": "ACTIVE"
         },
         {
-          "apiName": "governingPolicies",
+          "apiName": "governorPolicies",
           "cardinality": "MANY",
-          "displayName": "governingPolicies",
+          "displayName": "governorPolicies",
           "linkTypeRid": "ri.RigGenerationJob.governed-by-policy.GovernorPolicy",
           "objectTypeApiName": "GovernorPolicy",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "personaProfiles",
+          "cardinality": "MANY",
+          "displayName": "personaProfiles",
+          "linkTypeRid": "ri.RigGenerationJob.assigned-to-persona.PersonaProfile",
+          "objectTypeApiName": "PersonaProfile",
           "status": "ACTIVE"
         }
       ],
@@ -1632,7 +1972,7 @@
         "aliases": [],
         "apiName": "RigGenerationJob",
         "datasources": [],
-        "description": "A single rig-generation task submitted to the Murakumo fleet for async bone-skeleton synthesis.",
+        "description": "An async Murakumo-backed job that produces a bone skeleton artifact through the durable outer loop (lease/tick/budget pattern).",
         "displayName": "Rig Generation Job",
         "icon": {
           "color": "#2D72D2",
@@ -1642,6 +1982,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RigGenerationJob.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "completedTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CompletedTimestamp",
+            "rid": "ri.RigGenerationJob.completedTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1690,6 +2054,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "generationSeed": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "GenerationSeed",
+            "rid": "ri.RigGenerationJob.generationSeed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1702,60 +2078,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isTerminal": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "IsTerminal",
-            "rid": "ri.RigGenerationJob.isTerminal",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "presetPoolId": {
+          "jobStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PresetPoolId",
-            "rid": "ri.RigGenerationJob.presetPoolId",
+            "displayName": "JobStatus",
+            "rid": "ri.RigGenerationJob.jobStatus",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "retryCount": {
+          "jointRangeThreshold": {
             "dataType": {
-              "type": "integer"
+              "type": "double"
             },
-            "displayName": "RetryCount",
-            "rid": "ri.RigGenerationJob.retryCount",
+            "displayName": "JointRangeThreshold",
+            "rid": "ri.RigGenerationJob.jointRangeThreshold",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "status": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Status",
-            "rid": "ri.RigGenerationJob.status",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RigGenerationJob.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "submissionTimestamp": {
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RigGenerationJob.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "submittedTimestamp": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "SubmissionTimestamp",
-            "rid": "ri.RigGenerationJob.submissionTimestamp",
+            "displayName": "SubmittedTimestamp",
+            "rid": "ri.RigGenerationJob.submittedTimestamp",
             "status": {
               "type": "active"
             },
@@ -1796,7 +2172,7 @@
     "TournamentRound": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1805,20 +2181,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "roundCandidates",
-          "cardinality": "ONE",
-          "displayName": "roundCandidates",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BoneSkeletonArtifact.evaluated-in-round.TournamentRound",
-          "objectTypeApiName": "BoneSkeletonArtifact",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "ledgerEntries",
+          "apiName": "evaluatedArtifacts",
           "cardinality": "MANY",
-          "displayName": "ledgerEntries",
-          "linkTypeRid": "ri.TournamentRound.recorded-in-ledger.LedgerEntry",
-          "objectTypeApiName": "LedgerEntry",
+          "displayName": "evaluatedArtifacts",
+          "linkTypeRid": "ri.TournamentRound.evaluates-artifact.BoneSkeletonArtifact",
+          "objectTypeApiName": "BoneSkeletonArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1826,7 +2193,7 @@
         "aliases": [],
         "apiName": "TournamentRound",
         "datasources": [],
-        "description": "A single round in the co-scientist tournament where candidate rigs are judged by the Judge persona.",
+        "description": "A co-scientist tournament round where multiple rig generation candidates are judged against governor policy constraints.",
         "displayName": "Tournament Round",
         "icon": {
           "color": "#2D72D2",
@@ -1842,6 +2209,18 @@
             },
             "displayName": "CandidateCount",
             "rid": "ri.TournamentRound.candidateCount",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.TournamentRound.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1908,12 +2287,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isComplete": {
+          "isJudged": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "IsComplete",
-            "rid": "ri.TournamentRound.isComplete",
+            "displayName": "IsJudged",
+            "rid": "ri.TournamentRound.isJudged",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "judgmentTimestamp": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "JudgmentTimestamp",
+            "rid": "ri.TournamentRound.judgmentTimestamp",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.TournamentRound.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.TournamentRound.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1926,18 +2341,6 @@
             },
             "displayName": "RoundNumber",
             "rid": "ri.TournamentRound.roundNumber",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "startedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "StartedAt",
-            "rid": "ri.TournamentRound.startedAt",
             "status": {
               "type": "active"
             },
@@ -1967,6 +2370,18 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
+          },
+          "winningArtifactDigest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "WinningArtifactDigest",
+            "rid": "ri.TournamentRound.winningArtifactDigest",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
           }
         },
         "rid": "ri.TournamentRound",
@@ -1974,54 +2389,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "rigActorOntologyGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "rigActorOntologyGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.rig-actor-ontology-to-repository-anchor.PersonaProfile",
+          "objectTypeApiName": "PersonaProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "rigActorOntologyDomainItems",
+          "cardinality": "MANY",
+          "displayName": "rigActorOntologyDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.rig-actor-ontology-to-canonical-parent.PersonaProfile",
+          "objectTypeApiName": "PersonaProfile",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiRig",
-    "description": "Ontology for the auto-rig generation loop actor that orchestrates bone-skeleton rigging via co-scientist tournament judgment, Murakumo fleet submission, and append-only ledger governance.",
-    "displayName": "GFTD Rig Actor Ontology",
+    "description": "Governed ontology for the gftd-rig-actor auto-rig generation loop, covering persona profiles, rig generation jobs, bone skeleton artifacts, governor policies, tournament rounds, and append-only ledger",
+    "displayName": "Rig Generation Governance Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-rig-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

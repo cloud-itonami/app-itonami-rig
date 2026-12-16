@@ -12,8 +12,10 @@ export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
   BoneSkeletonArtifact,
+  RepositoryAnchor,
   GovernorPolicy,
   LedgerEntry,
+  SekaiShushuDomain,
   PersonaProfile,
   RigGenerationJob,
   TournamentRound,

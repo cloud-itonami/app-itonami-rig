@@ -1,5 +1,5 @@
 export type $ExpectedClientVersion = '2.96.0';
-export const $osdkMetadata = { extraUserAgent: '@itonami/gftd-rig-actor-osdk/1' };
+export const $osdkMetadata = { extraUserAgent: '@itonami/rig-actor-ontology-osdk/1' };
 
 export const $ontologyRid = 'ri.ontology.main.ontology.cloud-itonami-app-itonami-rig-v1';
 /**
